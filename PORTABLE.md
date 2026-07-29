@@ -63,6 +63,7 @@ symbols, no captions anywhere.
 
 ## 二、三步操作法
 
+0. **先验资产**：在新电脑安装后运行 `python3 scripts/verify_assets.py`。校验失败就停止，重新安装完整仓库；不要只靠文字 Character Block 裸跑。
 1. **传定妆照**：新对话第一件事，上传 `assets/character-sheet.png`（啊唐的锚，传了不失忆）。
 2. **粘开场包 + 发稿**：粘贴上方全文，然后把口播稿发过去。AI 会先出大纲表，你确认后再生图（这是质量门，别省）。
 3. **本地加字幕**：图全部收齐后，在本地终端跑：

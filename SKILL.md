@@ -57,6 +57,26 @@ detail and very short legs
 4. 漂移处理：眼镜变形或消失、头发没画成墨块卷发、毛衣衬衫领丢失、比例不够 Q——不带解释直接重抽，
    不要把走样的图混入成品。每张图最多重抽 3 次（见 S3 熔断）。
 
+### 跨电脑资产锁定（必做）
+
+啊唐不是靠文字描述重新设计的角色，而是由仓库内的定妆照作为视觉主锚。`assets/character-sheet.png`
+和 `assets/expressions.png` 必须随 GitHub 仓库安装；不要从聊天记录、临时下载或其他机器复制替代图。
+
+每次在新电脑开始任务时，先运行资产校验：
+
+```bash
+python3 scripts/verify_assets.py
+```
+
+校验失败时必须停止，不得裸跑、不得只依赖 Character Block 生成。确认资产完整后，每个新任务重新上传
+`assets/character-sheet.png` 获取本任务专用的临时参考图 URL；任务内所有图片复用该 URL，任务结束后不把临时 URL
+写入 prompt、文档或代码。换电脑不会改变角色定妆照，变化只可能来自生图模型或参考图未传入。
+
+当前资产 SHA-256：
+
+- `character-sheet.png`: `ef14dbb56a628d38dae955db639f532393864e6861382b9d189c9a8ae3638a96`
+- `expressions.png`: `c009cbef3809eca3a214258030ae9e88118869c79ebb3237c145d6a2b5f2c144`
+
 ## 口播稿工作流（五步，顺序不可乱）
 
 **段号是全管线主键，大纲表是主数据单。** 五步接口契约：
@@ -277,8 +297,9 @@ python3 scripts/image_generation_tool.py generate \
 
 ## 资产清单
 
-- `assets/character-sheet.png` — 啊唐三视图定妆照（一致性锚）
-- `assets/expressions.png` — 五表情参考页（淡定/坏笑/震惊/无奈/得意）
+- `assets/character-sheet.png` — 啊唐三视图定妆照（一致性锚，Git 跟踪）
+- `assets/expressions.png` — 五表情参考页（淡定/坏笑/震惊/无奈/得意，Git 跟踪）
+- `scripts/verify_assets.py` — 跨电脑安装后的资产完整性校验
 - `scripts/add_caption.py` — 字幕后期添加脚本（PIL，圆体优先）
 
 ## 许可
