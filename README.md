@@ -14,6 +14,9 @@
 orange-line-koubo/
 ├── SKILL.md                  # 风格规范 + 角色设定 + 五步工作流 + Prompt 模板
 ├── LICENSE.md                # 原项目许可（衍生遵循）
+├── adapters/
+│   ├── minimax-lobster.md    # 龙虾 + MiniMax 适配层
+│   └── 龙虾接入说明.md       # 安装与使用说明
 ├── assets/
 │   ├── character-sheet.png   # 啊唐三视图定妆照（一致性锚）
 │   └── expressions.png       # 五表情参考页
@@ -38,3 +41,6 @@ S3 并行抽卡 → S4 程序加字 → S5 验收交付（✋2 摆带字幕候�
 
 如果校验失败，说明安装包不完整或资产被改动。先重新从 GitHub 安装/克隆完整仓库，不要只用 Character Block
 裸跑，否则啊唐会被重新绘制，角色一致性无法保证。
+
+使用龙虾中的 MiniMax 时，先阅读 [`adapters/龙虾接入说明.md`](adapters/龙虾接入说明.md)；
+MiniMax 专属提示词、参数映射、重抽与选图记录规则见 [`adapters/minimax-lobster.md`](adapters/minimax-lobster.md)。
